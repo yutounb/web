@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>贝斯社招新网</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", sans-serif;
+    background: #1a1a1e;
+    color: #e8e6e1;
+    line-height: 1.9;
+  }
+  #top { position: absolute; top: 0; }
+  .container { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+
+  /* 左上角背景音乐按钮 */
+  #music-box { position: fixed; top: 14px; left: 14px; z-index: 999; }
+  #music-btn {
+    background: #d9a441;
+    color: #1a1a1e;
+    border: none;
+    padding: 8px 16px;
+    font-size: 15px;
+    font-weight: bold;
+    border-radius: 20px;
+    cursor: pointer;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+  }
+  #music-btn:hover { background: #e8b75a; }
+
+  header.banner {
+    background: linear-gradient(135deg, #2b2b31 0%, #3a2f1e 60%, #4a3a20 100%);
+    padding: 70px 24px 50px;
+    text-align: center;
+    border-bottom: 4px solid #d9a441;
+  }
+  header.banner h1 { font-size: 42px; letter-spacing: 6px; color: #f0d48a; }
+  header.banner p { margin-top: 12px; font-size: 16px; color: #c9c4b8; }
+  header.banner .slogan { margin-top: 8px; font-size: 14px; color: #a89f8c; }
+
+  nav.navbar {
+    position: sticky; top: 0; z-index: 100;
+    background: #232327;
+    border-bottom: 1px solid #3a3a42;
+  }
+  nav.navbar ul { list-style: none; display: flex; justify-content: center; flex-wrap: wrap; }
+  nav.navbar li a {
+    display: inline-block;
+    padding: 14px 22px;
+    color: #e8e6e1;
+    text-decoration: none;
+    font-size: 16px;
+    transition: all .2s;
+  }
+  nav.navbar li a:hover { background: #d9a441; color: #1a1a1e; }
+
+  section { padding: 56px 0 40px; border-bottom: 1px dashed #3a3a42; }
+  section h2 {
+    font-size: 28px;
+    color: #f0d48a;
+    margin-bottom: 6px;
+    padding-left: 14px;
+    border-left: 5px solid #d9a441;
+  }
+  section h2 small { font-size: 14px; color: #8f887a; margin-left: 10px; font-weight: normal; }
+  section .content { margin-top: 20px; }
+  section .content p { text-indent: 2em; margin-bottom: 14px; }
+
+  .back-top {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 6px 18px;
+    border: 1px solid #d9a441;
+    color: #d9a441;
+    text-decoration: none;
+    border-radius: 16px;
+    font-size: 14px;
+  }
+  .back-top:hover { background: #d9a441; color: #1a1a1e; }
+
+  /* 活动安排表格 */
+  table.plan-table { width: 100%; border-collapse: collapse; margin-top: 20px; background: #232327; }
+  table.plan-table th, table.plan-table td {
+    border: 1px solid #4a4a52;
+    padding: 10px 12px;
+    text-align: center;
+    font-size: 15px;
+  }
+  table.plan-table th { background: #3a3a42; color: #f0d48a; }
+  tr.plan-title-row td { background: #3a3220; color: #f0d48a; font-size: 18px; font-weight: bold; }
+  tr.plan-note-row td { text-align: left; color: #a89f8c; font-size: 13px; }
+
+  /* 图片 */
+  .gallery-photo { margin-top: 20px; text-align: center; }
+  .gallery-photo img {
+    max-width: 100%;
+    border: 3px solid #4a4a52;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform .2s;
+  }
+  .gallery-photo img:hover { transform: scale(1.01); }
+  .gallery-photo figcaption { margin-top: 8px; color: #a89f8c; font-size: 14px; }
+
+  /* 视频 */
+  .video-box { margin-top: 20px; text-align: center; }
+  .video-box embed, .video-box video { max-width: 100%; border: 3px solid #4a4a52; border-radius: 8px; }
+  .video-box p { margin-top: 8px; color: #a89f8c; font-size: 14px; text-indent: 0; }
+
+  /* 报名表 */
+  table.form-table { width: 100%; border-collapse: collapse; margin-top: 20px; background: #232327; }
+  table.form-table th, table.form-table td {
+    border: 1px solid #4a4a52;
+    padding: 12px;
+    font-size: 15px;
+    text-align: left;
+    vertical-align: middle;
+  }
+  table.form-table th { width: 160px; background: #3a3a42; color: #f0d48a; }
+  table.form-table input[type="text"], table.form-table select, table.form-table textarea {
+    background: #1e1e23;
+    border: 1px solid #4a4a52;
+    color: #e8e6e1;
+    padding: 6px 10px;
+    font-size: 15px;
+    border-radius: 4px;
+  }
+  table.form-table input[type="text"] { width: 220px; }
+  table.form-table input:focus, table.form-table select:focus, table.form-table textarea:focus {
+    outline: none; border-color: #d9a441;
+  }
+  tr.form-buttons-row td { text-align: center; }
+  tr.form-buttons-row input {
+    background: #d9a441; color: #1a1a1e; border: none;
+    padding: 8px 30px; font-size: 15px; font-weight: bold;
+    border-radius: 4px; cursor: pointer; margin: 0 10px;
+  }
+  tr.form-buttons-row input:hover { background: #e8b75a; }
+
+  footer { padding: 30px 24px; text-align: center; color: #8f887a; font-size: 14px; }
+</style>
+</head>
+<body id="top">
+
+<!-- 左上角背景音乐按钮 -->
+<div id="music-box">
+  <button id="music-btn" onclick="toggleMusic()">播放背景音乐</button>
+</div>
+<audio id="bgm" src="music.mp3" loop preload="auto"></audio>
+
+<header class="banner">
+  <h1>贝斯社招新网</h1>
+  <p>低音也有高光，热爱不分早晚</p>
+  <p class="slogan">——欢迎加入贝斯社，和我们一起把心跳弹成旋律</p>
+</header>
+
+<nav class="navbar">
+  <ul>
+    <li><a href="#intro">社团简介</a></li>
+    <li><a href="#activities">活动安排</a></li>
+    <li><a href="#gallery">风采展示</a></li>
+    <li><a href="#stories">社员故事</a></li>
+    <li><a href="#signup">在线报名</a></li>
+  </ul>
+</nav>
+
+<div class="container">
+
+  <!-- 一、社团简介 -->
+  <section id="intro">
+    <h2>社团简介</h2>
+    <div class="content">
+      <p>贝斯社，是校园里一群热爱低音、热爱节奏的青年共同创办的音乐社团。很多同学第一次听到"贝斯"这个名字时会好奇：它和吉他到底有什么区别？其实，贝斯又称低音吉他，是乐队中连接节奏与旋律的桥梁，负责托住整个乐队的根基。如果说吉他是乐队的"画师"，鼓是乐队的"心跳"，那么贝斯就是乐队的"大地"——它用沉稳而有力的低音，让每一首作品都有了厚度、方向和灵魂。贝斯社成立的初衷，就是让更多同学认识这件看似低调、实则无比迷人的乐器，让更多人亲身体验到"玩乐队"的快乐。</p>
+      <p>自社团成立以来，我们始终秉持"低音也有高光，热爱不分早晚"的宗旨，欢迎每一位对音乐感兴趣的伙伴。无论你是已经能熟练演奏的"老手"，还是从来没有摸过乐器的"小白"，贝斯社都会为你敞开大门。目前社团共有正式成员六十余人，成员覆盖大一到大四以及研究生各个年级，大家来自计算机、经管、艺术、外语等不同的院系，却因为同一条低音线走到了一起。我们有专业的指导老师定期授课，也有一批经验丰富的学长学姐手把手带新人，让每一位新成员都能在最短的时间内体会到贝斯演奏的乐趣。</p>
+      <p>在硬件方面，社团配置了电贝斯、贝斯音箱、效果器、琴房等练习设备和场地，新成员入社后可以免费借用琴房和器材进行练习，完全不用担心"没有乐器怎么办"的问题。我们也建立了完善的教学体系：从零基础入门、指法训练，到音阶和弦、编配走位，再到舞台表现，循序渐进、层层进阶。每周的集体排练、每月的公开课、学期中的专场演出，都会成为你练习与展示的舞台。</p>
+      <p>加入贝斯社，你收获的绝不仅仅是一门技能。你会遇到一群志同道合的朋友：排练室里一起较真的夜晚，演出后台互相加油的拥抱，KTV里合唱的那首歌，团建时烧烤摊上的欢声笑语……这些瞬间，会成为大学四年里最闪闪发光的回忆。更重要的是，贝斯会教会你"倾听"——在乐队里，贝斯手首先要学会听鼓点、听和弦、听整首歌的呼吸，这种在集体中找准自己位置的能力，会伴随你走过很长的人生路。</p>
+      <p>有人说，贝斯手是乐队里最容易被忽略的角色。但在贝斯社，我们相信：真正的热爱不需要喧哗。当聚光灯亮起，低音响起的那一刻，整个舞台都会为之震颤。如果你也向往这样的感觉，如果你也想在大学里找到一个真正属于自己的舞台，那就加入贝斯社吧。我们在这里，等风，也等你。</p>
+    </div>
+    <a class="back-top" href="#top">返回顶部</a>
+  </section>
+
+  <!-- 二、活动安排 -->
+  <section id="activities">
+    <h2>活动安排</h2>
+    <div class="content">
+      <p>贝斯社的活动体系，可以用四个字来概括：练、演、学、玩。"练"，是雷打不动的日常排练；"演"，是学期中大大小小的舞台机会；"学"，是公开课和大师工作坊带来的专业提升；"玩"，则是团建聚餐、音乐分享会带来的社团归属感。我们希望每一位社员都能在丰富的活动中找到属于自己的节奏。</p>
+      <p>每个学期，社团都会制定详细的学期活动计划。开学初的"新成员见面会"，是每一位新朋友认识贝斯社的第一站：学长学姐会带来精彩的现场演奏，社团会向大家介绍排练制度、器材借用规则和本学期的活动安排，新老成员围坐在一起，聊聊自己与音乐的故事。紧接着，针对零基础成员的"贝斯乐器基础教学公开课"就会开讲，从持琴姿势、拨弦手法开始，带你一步一步走进低音的世界。</p>
+      <p>日常的集体排练是社团的"主菜"。每周五晚上，社员们会按照曲目分组进行排练，从经典流行歌的贝斯line，到摇滚、Funk、爵士等不同风格的改编，大家互相磨合、互相学习。排练厅里没有老师盯着你，只有一群愿意陪你一遍又一遍重来的伙伴——这正是贝斯社最迷人的地方。</p>
+      <p>除了常规活动，社团还积极参与校内外的演出与交流：迎新晚会、校园音乐节、毕业歌会，都能看到贝斯社成员的身影；我们还会与其他音乐类社团联合举办"草地音乐会"，在夏夜的操场上，用音乐结识更多朋友。学期末的汇报演出，则是对一学期成果的集中展示，每一位成员都有机会登上舞台，把自己最满意的作品呈现给大家。</p>
+      <p>下面是贝斯社 2026 年春季学期的活动安排表，欢迎感兴趣的同学按时参加，也欢迎随时来排练厅旁听、体验。</p>
+      <table class="plan-table">
+        <tr class="plan-title-row">
+          <td colspan="4">贝斯社 2026 年春季学期活动安排表</td>
+        </tr>
+        <tr>
+          <th>时间</th>
+          <th>活动名称</th>
+          <th>地点</th>
+          <th>负责人</th>
+        </tr>
+        <tr>
+          <td>3月上旬</td>
+          <td>新成员见面会</td>
+          <td rowspan="2">音乐楼A201排练厅</td>
+          <td>社长</td>
+        </tr>
+        <tr>
+          <td>3月中旬</td>
+          <td>贝斯乐器基础教学公开课</td>
+          <td>副社长</td>
+        </tr>
+        <tr>
+          <td>每周五晚</td>
+          <td>社团例行排练</td>
+          <td>音乐楼B203排练室</td>
+          <td>排练队长</td>
+        </tr>
+        <tr>
+          <td>4月中旬</td>
+          <td>校园音乐节联合演出</td>
+          <td>大学生活动中心</td>
+          <td>演出部部长</td>
+        </tr>
+        <tr>
+          <td>5月下旬</td>
+          <td>期末汇报音乐会</td>
+          <td>艺术楼报告厅</td>
+          <td>指导教师</td>
+        </tr>
+        <tr>
+          <td>6月初</td>
+          <td>换届大会暨暑期集训动员</td>
+          <td>音乐楼B203排练室</td>
+          <td>全体骨干</td>
+        </tr>
+        <tr class="plan-note-row">
+          <td colspan="4">注：新成员见面会与贝斯乐器基础教学公开课均在音乐楼A201排练厅举行；如遇节假日或考试周，活动时间以社团群内最新通知为准。</td>
+        </tr>
+      </table>
+    </div>
+    <a class="back-top" href="#top">返回顶部</a>
+  </section>
+
+  <!-- 三、风采展示 -->
+  <section id="gallery">
+    <h2>风采展示</h2>
+    <div class="content">
+      <p>排练室里亮起暖黄色的灯光，电贝斯的低音穿过音箱，在空气中轻轻震动。这是贝斯社再普通不过的一个夜晚，也是我们最珍惜的日常。这张照片，就是某次排练时社员们随手记录下来的瞬间：有弹琴的、有打鼓的、有跟着节奏轻轻晃动的，每个人的脸上都带着专注而快乐的神情。音乐就是这样奇妙——它能让一群原本陌生的人，在同一个节拍里变得默契十足。</p>
+      <p>在贝斯社，舞台永远是留给每一个人的。过去的一年里，我们先后登上了迎新晚会的舞台，在校园音乐节上完成了长达二十分钟的专场演出，还参加了省大学生音乐社团展演，并获得了"优秀社团"的荣誉称号。每一次演出前，我们都会在排练厅里反复磨合到深夜；每一次谢幕时，台下的掌声都会让我们觉得，所有的付出都值得。贝斯手或许不是舞台上最显眼的角色，但当低音稳稳托起整首歌的那一刻，我们知道自己就是舞台的"地基"。</p>
+      <p>除了演出，我们还留下了许多值得珍藏的画面：草地上弹着琴等日落的午后，琴房里一起研究新谱子的夜晚，演出结束后举着乐器的大合影……这些照片和视频，都记录着贝斯社一路走来的足迹。下面这张照片，是社团的日常排练照。如果你想了解更多社团的活动介绍，点击这张照片，就能跳转到我们的活动介绍页面；在那里，你可以看到贝斯社近期正在筹备的音乐会、公开课等精彩活动。</p>
+      <p>我们也欢迎每一位新朋友来排练厅实地参观：听一听琴弦振动的声音，摸一摸贝斯沉甸甸的琴身，和社员们聊一聊你喜欢的音乐。也许聊着聊着，你就想留下来和我们一起弹了。</p>
+      <figure class="gallery-photo">
+        <a href="club_intro.html" title="点击查看贝斯社活动介绍">
+          <img src="photo.jpg" alt="贝斯社日常排练照片">
+        </a>
+        <figcaption>点击图片，跳转到贝斯社活动介绍页面</figcaption>
+      </figure>
+    </div>
+    <a class="back-top" href="#top">返回顶部</a>
+  </section>
+
+  <!-- 四、风采视频 -->
+  <section id="video">
+    <h2>排练花絮视频</h2>
+    <div class="content">
+      <p>静态的照片留住了瞬间，而视频则记录了流动的快乐。下面是贝斯社近期排练的一段花絮：大家合奏、交流、互相纠正指法，也一起笑着喊"再来一遍"。镜头里的每一个画面，都是贝斯社日常最真实的模样。看完这段视频，如果你也心动的话，就赶快滑到页面底部的报名表，加入我们吧！</p>
+      <div class="video-box">
+        <embed src="video.mp4" type="video/mp4" width="720" height="405">
+        <p>贝斯社排练花絮（如无法播放，请使用最新版浏览器打开本页面）</p>
+      </div>
+    </div>
+    <a class="back-top" href="#top">返回顶部</a>
+  </section>
+
+  <!-- 五、社员故事 -->
+  <section id="stories">
+    <h2>社员故事</h2>
+    <div class="content">
+      <p>两年前的九月，大一新生小林拖着行李箱走进了大学校门。和许多刚入学的新生一样，他对未来既期待又有些迷茫。某天傍晚，他路过音乐楼，听见排练厅里传来一阵沉稳而有律动的低音，像心跳一样，一下一下敲在他的胸口。他站在门口听了好久，直到里面的排练结束，一个背着琴的学姐走出来，笑着问他："同学，想加入贝斯社吗？"小林愣住了，他从来不会任何乐器，连简谱都认不全。学姐却说："没关系，我们社团里一大半人都是零基础进来的，包括我自己。"</p>
+      <p>就这样，小林成了贝斯社的一员。第一次公开课上，学长教他持琴的姿势，他的手紧张得微微发抖，拨出来的音也断断续续。同组的同学没有笑话他，反而一遍遍陪他练基本功，告诉他："贝斯这东西，急不来，但是练了就一定有进步。"从那天起，小林每周都会抽出三个晚上去琴房练习。冬天的手指尖冻得发红，夏天练到后背被汗水浸透，但他从来没有想过放弃，因为他慢慢发现，当自己终于能完整地弹完一首歌的贝斯line时，那种成就感是任何事情都无法替代的。</p>
+      <p>第一学期末的汇报演出，是小林第一次登上舞台。台下黑压压坐满了人，聚光灯打下来的时候，他的脑子有一瞬间是空白的。他下意识地看了一眼身旁的鼓手，鼓手朝他点了点头。鼓点落下的那一刻，小林的手指仿佛自己动了起来——低音稳稳地托住了整首歌，台下的掌声像潮水一样涌上来。演出结束后，社长拍拍他的肩膀说："小林，你已经是合格的贝斯手了。"那天晚上，小林抱着琴在排练厅坐了很久，他忽然觉得，自己好像真的在大学里找到了一个可以安放热爱的地方。</p>
+      <p>两年后的今天，小林已经成了贝斯社的排练队长。他会在公开课上，像当初的学姐一样，对每一个紧张的新人说："没关系，我们都是从零开始的。"他组织了草地音乐会，带着社员们一起改编歌曲，也把当初教他基本功的学长的琴，亲手递给了新一届的成员。他说，贝斯社教给他的，从来不只是怎么弹琴，更是如何耐心地对待一件热爱的事，如何与一群人并肩站在一起，把一件事坚持到底。</p>
+      <p>如果你也想拥有一个这样的故事，如果你也想在某个夜晚，让琴弦代替你说出心里的旋律，那就加入贝斯社吧。故事的下一章，等你来写。</p>
+    </div>
+    <a class="back-top" href="#top">返回顶部</a>
+  </section>
+
+  <!-- 六、在线报名 -->
+  <section id="signup">
+    <h2>在线报名</h2>
+    <div class="content">
+      <p>看到这里，如果你已经对贝斯社心动了，那就不要犹豫，马上填写下方的报名表吧！报名表信息将用于社团成员登记和活动通知，请如实填写。我们会在收到报名后的三个工作日内，通过短信或邮箱与你联系，邀请你参加新成员见面会。无论你是否有乐器基础，无论你来自哪个年级、哪个专业，贝斯社都欢迎你的加入。名额有限，热爱无限——填写报名表，让我们的低音线，从此多一个你。</p>
+      <form action="#" method="post">
+        <table class="form-table">
+          <tr>
+            <th>姓名</th>
+            <td><input type="text" name="name" placeholder="请输入你的姓名"></td>
+          </tr>
+          <tr>
+            <th>性别</th>
+            <td>
+              <input type="radio" name="gender" value="男">男
+              <input type="radio" name="gender" value="女">女
+            </td>
+          </tr>
+          <tr>
+            <th>出生日期</th>
+            <td>
+              <input type="text" name="birth_year" placeholder="年" size="4" maxlength="4"> 年
+              <input type="text" name="birth_month" placeholder="月" size="2" maxlength="2"> 月
+              <input type="text" name="birth_day" placeholder="日" size="2" maxlength="2"> 日
+            </td>
+          </tr>
+          <tr>
+            <th>手机 / 邮箱</th>
+            <td>
+              手机：<input type="text" name="phone" placeholder="请输入手机号"><br>
+              邮箱：<input type="text" name="email" placeholder="请输入邮箱">
+            </td>
+          </tr>
+          <tr>
+            <th>是否有贝斯基础</th>
+            <td>
+              <input type="radio" name="has_base" value="有">有
+              <input type="radio" name="has_base" value="无">无
+            </td>
+          </tr>
+          <tr>
+            <th>兴趣方向</th>
+            <td>
+              <input type="checkbox" name="interest" value="流行">流行
+              <input type="checkbox" name="interest" value="摇滚">摇滚
+              <input type="checkbox" name="interest" value="爵士">爵士
+              <input type="checkbox" name="interest" value="民谣">民谣
+              <input type="checkbox" name="interest" value="Funk">Funk
+              <input type="checkbox" name="interest" value="金属">金属
+              <input type="checkbox" name="interest" value="其他">其他
+            </td>
+          </tr>
+          <tr>
+            <th>年级</th>
+            <td>
+              <select name="grade">
+                <option value="大一">大一</option>
+                <option value="大二">大二</option>
+                <option value="大三">大三</option>
+                <option value="大四">大四</option>
+                <option value="研究生">研究生</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <th>自我介绍</th>
+            <td>
+              <textarea name="intro" rows="6" cols="50" placeholder="请简单介绍自己、以及加入贝斯社的理由……"></textarea>
+            </td>
+          </tr>
+          <tr>
+            <th>是否服从活动安排</th>
+            <td>
+              <input type="radio" name="obey" value="服从">服从
+              <input type="radio" name="obey" value="不服从">不服从
+            </td>
+          </tr>
+          <tr class="form-buttons-row">
+            <td colspan="2">
+              <input type="submit" value="提交报名">
+              <input type="reset" value="重置">
+            </td>
+          </tr>
+        </table>
+      </form>
+    </div>
+    <a class="back-top" href="#top">返回顶部</a>
+  </section>
+
+</div>
+
+<footer>
+  <p>贝斯社 · 2026 年招新 | 低音也有高光，热爱不分早晚</p>
+</footer>
+
+<script>
+  var musicPlaying = false;
+  function toggleMusic() {
+    var audio = document.getElementById('bgm');
+    var btn = document.getElementById('music-btn');
+    if (musicPlaying) {
+      audio.pause();
+      btn.innerHTML = '播放背景音乐';
+    } else {
+      audio.play();
+      btn.innerHTML = '暂停背景音乐';
+    }
+    musicPlaying = !musicPlaying;
+  }
+</script>
+
+</body>
+</html>
