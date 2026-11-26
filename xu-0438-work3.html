@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+html {
+  background-color: #efdcc0;
+}
+
+body {
+  margin: 0;
+  padding: 44px 16px;
+  background-color: #f3e4cd;
+  text-align: center;
+  font-family: "Songti SC", "SimSun", Georgia, "Times New Roman", serif;
+  color: #3d2f21;
+}
+
+.page {
+  display: inline-block;
+  background-color: #FFECD6;
+  box-shadow: 0 0 30px rgba(80, 58, 35, 0.25);
+  text-align: left;
+  max-width: 720px;
+}
+
+/* ===== 标题区 ===== */
+.header {
+  padding: 46px 34px 24px;
+  border-bottom: 1px solid #e6c9a5;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Kaiti SC", "KaiTi", Georgia, "Times New Roman", serif;
+  color: #5c3417;
+  letter-spacing: 1px;
+  margin: 0;
+}
+
+h1 {
+  font-size: 26px;
+  line-height: 1.5;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+h2 {
+  font-size: 21px;
+  line-height: 1.6;
+  color: #8a4b23;
+  margin-bottom: 6px;
+}
+
+h3 {
+  font-size: 17px;
+  line-height: 1.6;
+  color: #8a4b23;
+}
+
+/* ===== 正文段落 ===== */
+p {
+  margin: 12px 0;
+  font-size: 15px;
+  line-height: 1.95;
+  text-indent: 2em;
+}
+
+p::first-letter {
+  font-size: 1.7em;
+  font-weight: bold;
+  color: #b8692b;
+  line-height: 1;
+}
+
+div::first-line {
+  letter-spacing: 1px;
+}
+
+/* ===== ID 选择器：重要提示强调 ===== */
+p#intro {
+  font-size: 16px;
+  font-weight: bold;
+  color: #a33a1e;
+  background-color: #fff4e3;
+  border-left: 4px solid #c07a3a;
+  padding: 12px 16px;
+  text-indent: 0;
+  margin: 16px 0 6px;
+}
+
+/* ===== 活动介绍区 ===== */
+.intro-area {
+  padding: 26px 34px 10px;
+}
+
+/* ===== 表格区 ===== */
+.table-area {
+  padding: 22px 34px 8px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0 4px;
+  font-size: 14px;
+}
+
+th, td {
+  border: 1px solid #d8b892;
+  padding: 9px 8px;
+  text-align: center;
+  line-height: 1.6;
+}
+
+th {
+  background-color: #f6d9b4;
+  color: #5c3417;
+  font-weight: bold;
+}
+
+td {
+  background-color: #fff8ec;
+  color: #4a3728;
+}
+
+div table a {
+  color: #8a4b23;
+  border-bottom: 1px dotted #b07a3f;
+}
+
+/* ===== 链接区 ===== */
+.links-area {
+  padding: 18px 34px 8px;
+}
+
+.link-box {
+  padding: 16px 18px;
+  background-color: #fff4e2;
+  border: 1px solid #e8cdaa;
+  font-size: 15px;
+  line-height: 2.1;
+}
+
+/* ===== 链接伪类 ===== */
+a:link {
+  color: #a3562a;
+  text-decoration: none;
+}
+
+a:visited {
+  color: #7a5b8a;
+  text-decoration: none;
+}
+
+a.red {
+  color: #b3261e;
+  font-weight: bold;
+}
+
+a.blue {
+  color: #1f5fa8;
+  font-weight: bold;
+}
+
+a:hover {
+  color: #c2681f;
+  text-decoration: underline;
+}
+
+a:active {
+  color: #8b2f12;
+  text-decoration: underline;
+}
+
+/* ===== 底部公告区 ===== */
+.notice {
+  margin: 0;
+  padding: 22px 34px 38px;
+  border-top: 1px dashed #e0bf99;
+  font-size: 13px;
+  line-height: 2.05;
+  color: #6a4a2c;
+}
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- ===== 一 · 顶部标题区 ===== -->
+  <div class="header">
+    <h1>影像与文学讨论夜 · Film &amp; Literature Talk</h1>
+  </div>
+
+  <!-- ===== 二 · 活动介绍区 ===== -->
+  <div class="intro-area">
+    <h2 id="intro">把电影看回书里：这一夜，我们聊改编</h2>
+    <p>每周五晚七点，我们关掉放映厅的顶灯，把一部改编电影从头放到尾；灯再亮起来的时候，大家一起翻回原著里对应的那一章，说说银幕替作家补上了什么，又悄悄漏掉了什么。这里没有专家讲座，只有一张长桌、几杯热茶，和一群愿意把片尾字幕看完的人。</p>
+    <p>本期我们从两部作品聊起：宫崎骏的《千与千寻》和圣埃克苏佩里的《The Little Prince》。一部把成长藏在汤屋的雾气里，一部把告别写进沙漠的星光里；前者讲名字被拿走之后怎么找回自己，后者讲驯养与责任是怎么发生的。放映结束后，你可以只挑一本书、一段镜头，讲清楚它为什么让你停了很久。</p>
+    <p id="intro">重要提示：放映厅座位有限，请提前十分钟到场并出示借阅证；观影期间请勿饮食、请勿用手机照明。活动最后留三十分钟自由讨论，欢迎带着你的书和笔记来。</p>
+  </div>
+
+  <!-- ===== 三 · 表格区 ===== -->
+  <div class="table-area">
+    <h3>本期报名与讨论安排</h3>
+    <table>
+      <tr>
+        <th>序号</th>
+        <th>报名者</th>
+        <th>身份</th>
+        <th>讨论主题</th>
+        <th>往期留影</th>
+      </tr>
+      <tr>
+        <td>1</td>
+        <td>徐梓宁</td>
+        <td>计科 · 大二</td>
+        <td>《千与千寻》：名字被拿走之后</td>
+        <td><a href="xu-0438-work2.html">第 1 期</a></td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>林一舟</td>
+        <td>中文 · 大三</td>
+        <td>《The Little Prince》：驯养与责任</td>
+        <td><a href="xu-0438-work2.html">第 2 期</a></td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>何知微</td>
+        <td>新闻 · 大二</td>
+        <td>《活着》：从书页到银幕的三十年</td>
+        <td><a href="xu-0438-work2.html">第 3 期</a></td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td>乔治 George</td>
+        <td>交换生</td>
+        <td>《傲慢与偏见》：镜头里的阶层与爱情</td>
+        <td><a href="xu-0438-work2.html">第 4 期</a></td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td>苏晚</td>
+        <td>设计 · 大一</td>
+        <td>《海边的卡夫卡》：少年与命运的安排</td>
+        <td><a href="xu-0438-work2.html">第 5 期</a></td>
+      </tr>
+      <tr>
+        <td>6</td>
+        <td>陈迟</td>
+        <td>数学 · 大四</td>
+        <td>《霸王别姬》：戏里戏外的人生</td>
+        <td><a href="xu-0438-work2.html">第 6 期</a></td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- ===== 四 · 页面链接区 ===== -->
+  <div class="links-area">
+    <div class="link-box">
+      <a class="red" href="xu-0438-work2.html">查看往期活动照片</a><br>
+      <a class="blue" href="club_intro.html">在线咨询活动详情</a>
+    </div>
+  </div>
+
+  <!-- ===== 五 · 底部公告区 ===== -->
+  <div class="notice">
+    【公告一】本期活动时间：11 月 28 日（周五）19:00 — 21:30，地点：图书馆三层放映厅。<br>
+    【公告二】放映厅共 30 个座位，报名截止 11 月 27 日 20:00，额满即止。<br>
+    【公告三】讨论结束后，本期书单与影单会整理成推文发布在社团公众号，欢迎在评论区补充你的私藏。<br>
+    【公告四】现场提供热茶，请自带水杯；散场后请带走自己的垃圾，把椅子归位。
+  </div>
+
+</div>
+
+</body>
+</html>
